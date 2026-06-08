@@ -1,0 +1,6 @@
+{
+  "name": "GT Store360",
+  "description": "AI-powered, conversational storefront builder and mobile storefront for Nigerian micro-businesses with GTCO SME bank accounts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,25 @@
+# Normalize line endings for text files in this repository.
+# This avoids warnings and keeps code files consistent across Windows/macOS/Linux.
+* text=auto
+
+# Force LF for source files and common text assets.
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.jsx text eol=lf
+*.json text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.svg text eol=lf
+*.txt text eol=lf
+
+# Binary files should not be normalized.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary

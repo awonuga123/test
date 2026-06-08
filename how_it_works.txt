@@ -1,0 +1,53 @@
+========================================================================
+                      GT STORE360 (NEXUS) PROJECT
+                           HOW IT WORKS
+========================================================================
+
+1. PROJECT OVERVIEW
+GT Store360 is an innovative, dual-interface web application designed to help Small and Medium Enterprises (SMEs) effortlessly launch their own digital storefronts using Artificial Intelligence. 
+
+It contains two primary "views" within a single React application:
+- The SME Portal (Merchant Dashboard & AI Builder)
+- The Customer Storefront (Public shopping view)
+
+2. TECHNOLOGY STACK
+- Frontend: React (built with Vite), Tailwind CSS
+- Database & Auth: Supabase (PostgreSQL)
+- Artificial Intelligence: Groq API (Llama 3.3 70B Versatile model)
+
+========================================================================
+3. THE APP FLOW (STEP-BY-STEP)
+========================================================================
+
+A. MERCHANT AUTHENTICATION
+Merchants log in through the SME Portal using a 10-digit account number (e.g., 0123456789) and password. Under the hood, this integrates with Supabase Auth by mapping the account number to an email format (0123456789@sme.gtbank.com).
+
+B. AI-POWERED STORE BUILDER (SMEPortal.tsx)
+If a merchant is logging in for the first time, they are greeted by the "GT Assistant", an AI chatbot powered by the Groq API.
+- The AI asks the merchant questions about their business (name, category, location, products).
+- As the merchant answers, the AI outputs configuration data wrapped in special XML tags (e.g., <store_update>{"businessName": "..."}</store_update>).
+- The React application intercepts these tags, parses the JSON, and instantly updates the visual store configuration on the screen without requiring a page reload.
+
+C. REAL-TIME DATABASE SYNC (App.tsx)
+As the AI updates the store configuration, `App.tsx` actively monitors these changes. 
+- It uses a React `useEffect` hook to automatically "upsert" (update or insert) the new configuration into the Supabase `stores` table.
+- This ensures that if the merchant refreshes the page or logs in from another device, their exact store configuration is preserved.
+
+D. CUSTOMER STOREFRONT (CustomerStorefront.tsx)
+Once the store is built, the merchant can switch to the "Customer View".
+- This view acts as the public-facing shop. It dynamically reads the merchant's store configuration (colors, name, products) and renders a beautiful luxury storefront.
+- Customers can browse products, add them to a shopping bag, and proceed to checkout.
+- When a customer finalizes an order, the application inserts the order details directly into the Supabase `orders` table and ties it to the specific merchant's ID.
+
+E. ORDER MANAGEMENT
+Back in the SME Portal's dashboard view, the merchant can instantly see the new orders that were placed on the storefront. They can track metrics, toggle product availability, and manage their inventory.
+
+========================================================================
+4. FOLDER STRUCTURE HIGHLIGHTS
+========================================================================
+- /src/App.tsx: The master controller. Manages state syncing between the UI and Supabase.
+- /src/components/SMEPortal.tsx: The merchant dashboard and the logic for the Groq AI chat integration.
+- /src/components/CustomerStorefront.tsx: The e-commerce shopping experience and checkout logic.
+- /src/utils/supabaseClient.ts: The Supabase connection utility.
+- /src/utils/onboardingWizard.ts: Helper functions and system prompts that dictate how the AI should behave.
+- /database_reset.sql: A utility script to wipe and completely reset the Supabase backend.
